@@ -1,0 +1,20 @@
+import mongoose, { Schema } from "mongoose";
+import type { ICategory } from "../types/index.js";
+
+const CategorySchema: Schema = new Schema(
+  {
+    name: {
+      type: String,
+      required: [true, "Category name is required"],
+      unique: true,
+      trim: true,
+    },
+    description: {
+      type: String,
+      trim: true,
+    },
+  },
+  { timestamps: true },
+);
+
+export default mongoose.model<ICategory>("Category", CategorySchema);
